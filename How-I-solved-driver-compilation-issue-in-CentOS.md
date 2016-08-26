@@ -17,7 +17,13 @@ Further searching mod.c file told me, I am infact using it.
 
 `igb.mod.c:26:   { 0x7efd609f, __VMLINUX_SYMBOL_STR(__netif_napi_add) },` 
 
-On searching /boot/System.map-3.10.0-123.el7.x86_64, found that infact the kernel is not having such a symbol. Puzzled now what is going wrong!!! I used yum kernel devel packages as mentioned in the centos Site and found that it is successfully created.
+On searching /boot/System.map-3.10.0-123.el7.x86_64`, found that in fact the kernel is not having such a symbol. Puzzled now what is going wrong!!! I used yum kernel devel packages as mentioned in the centos site and the devel package installation was successfully as well. rpm manager says i have installed the `kernel-devel-3.10.0-123.el7.x86_64.rpm` package as well.
 
-But further analysis found that my uname -r and the header files installed by the devel packages are different versions. UTS_RELEASE in config/generated folder confirmed it. 
+But further analysis found that my uname -r and the header files installed by the devel packages are different versions. UTS_RELEASE in config/generated folder confirmed it. It was an updated version of the headers, instead of the one needed for the kernel I am running it has installed. 
+
+Downloaded the rpm package from the RPM bone site. Unpacked it to a local folder using 
+
+`rpm2cpio kernel-devel-3.10.0-123.el7.x86_64.rpm | cpio -idmv` 
+
+copied the contents to /usr/src/kernels/ folder and changed the link `/lib/modules/3.10.0-123.el7.x86_64/build` to `/usr/src/kernels/3.10.0-123.el7.x86_64/` instead of `/usr/src/kernels/3.10.0-327.22.2.el7.x86_64`
 
